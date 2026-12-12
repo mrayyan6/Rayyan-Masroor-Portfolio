@@ -38,3 +38,7 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# private working notes
+CLAUDE_NOTES.md
+GITHUB_CLEANUP_PLAN.md
