@@ -19,6 +19,8 @@ const instrumentSerif = Instrument_Serif({
 
 const SITE = "https://www.rayyanmasroor.com";
 const TITLE = "Muhammad Rayyan Masroor | Full-Stack Developer & AI Automation Engineer";
+const SHARE_TITLE = "Muhammad Rayyan Masroor";
+const SHARE_DESCRIPTION = "Full-Stack Developer and AI Automation Engineer. Web apps, ML projects and AI agents.";
 const DESCRIPTION =
   "Full-Stack Developer and AI Automation Engineer building production web apps and agentic workflows. Final-year CS student based in Islamabad, Pakistan.";
 
@@ -32,8 +34,8 @@ export const metadata = {
     type: "website",
     url: SITE,
     siteName: "Muhammad Rayyan Masroor",
-    title: "Muhammad Rayyan Masroor | Full-Stack Developer & AI Automation Engineer",
-    description: DESCRIPTION,
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
     images: [
       {
         url: "/og.jpg",
@@ -45,8 +47,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
     images: ["/og.jpg"],
   },
 };
