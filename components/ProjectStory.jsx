@@ -138,8 +138,8 @@ function Pinned() {
 
   return (
     <div ref={rootRef} className="relative h-screen overflow-hidden">
-      <div className="mx-auto grid h-full max-w-content grid-cols-2 items-center gap-12 px-10 lg:px-16">
-        <div className="relative h-[28rem]">
+      <div className="mx-auto grid h-full max-w-[1560px] grid-cols-[minmax(0,0.8fr)_minmax(0,1.35fr)] items-center gap-10 px-8 lg:px-12">
+        <div className="relative h-[30rem]">
           {CHAPTERS.map((c, i) => (
             <div
               key={c.id}
@@ -151,8 +151,8 @@ function Pinned() {
               <p className="eyebrow">
                 Chapter {String(i + 1).padStart(2, "0")} / {String(CHAPTERS.length).padStart(2, "0")}
               </p>
-              <h3 className="mt-3 font-display text-5xl italic lg:text-6xl">{c.project.title}</h3>
-              <p className="mt-5 text-xl text-text-primary">{c.what}</p>
+              <h3 className="mt-3 font-display text-4xl italic lg:text-5xl">{c.project.title}</h3>
+              <p className="mt-5 text-lg text-text-primary">{c.what}</p>
               <p className="mt-3 max-w-md text-sm text-muted">{c.how}</p>
               <Proof chapter={c} />
               <Chips stack={c.project.stack} />
@@ -169,7 +169,7 @@ function Pinned() {
           ))}
         </div>
 
-        <div className="relative aspect-[16/10] w-full">
+        <div className="relative ml-auto aspect-[16/10]" style={{ width: "min(100%, calc(80vh * 1.6))" }}>
           {CHAPTERS.map((c, i) => (
             <div
               key={c.id}
