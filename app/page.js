@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import ProjectStory from "@/components/ProjectStory";
 import Projects from "@/components/Projects";
 import Toolbox from "@/components/Toolbox";
 import Stats from "@/components/Stats";
@@ -13,6 +14,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <ProjectStory />
         <Projects />
         <Toolbox />
         <Stats />

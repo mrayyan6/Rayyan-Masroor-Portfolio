@@ -1,0 +1,213 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projects } from "@/data/projects";
+
+// Every line below restates what data/projects.js already says, nothing more.
+const CHAPTERS = [
+  {
+    id: 2,
+    what: "A portfolio management system for an Islamabad contractor firm.",
+    how: "A Node.js import pipeline moved the firm's work into Supabase Storage. Row-level security and admin/customer roles guard it, and a public gallery routes by category.",
+    proof: ["36", "project folders imported"],
+    proof2: ["386", "images processed"],
+  },
+  {
+    id: 3,
+    what: "An automation that researches a lead before anyone writes to them.",
+    how: "An n8n workflow scrapes company websites, sends the raw HTML to Claude Haiku through OpenRouter, and writes company size, tech stack, pain points and decision-makers back to Google Sheets.",
+    proof: ["4", "fields extracted per company"],
+    proof2: ["AI", "Claude Haiku via OpenRouter"],
+  },
+  {
+    id: 4,
+    what: "A full-stack timber store built on Next.js and Supabase.",
+    how: "Server-side rendering for SEO, a Supabase product catalog, admin/customer roles, a star-rating review system and a custom Swiper.js carousel.",
+    proof: ["3", "security gaps found in the audit and fixed"],
+    proof2: ["SSR", "for search visibility"],
+  },
+  {
+    id: 8,
+    what: "An English to Russian voice translator that never leaves the phone.",
+    how: "Transformers.js and ONNX Runtime run the models on the device, packaged as an installable PWA for iOS and Android.",
+    proof: ["0", "servers needed to translate"],
+    proof2: ["2", "platforms: iOS and Android"],
+  },
+].map((c) => ({ ...c, project: projects.find((p) => p.id === c.id) }));
+
+function Chips({ stack }) {
+  return (
+    <div className="mt-6 flex flex-wrap gap-2">
+      {stack.slice(0, 6).map((s) => (
+        <span key={s} className="rounded-full border border-stroke px-3 py-1 text-xs text-muted">
+          {s}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Proof({ chapter }) {
+  return (
+    <div className="mt-8 flex gap-10">
+      {[chapter.proof, chapter.proof2].map(([v, l]) => (
+        <div key={l}>
+          <p className="font-display text-5xl italic text-text-primary">{v}</p>
+          <p className="eyebrow mt-1 !tracking-[0.15em]">{l}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Shot({ project }) {
+  return (
+    <div className="relative h-full w-full overflow-hidden rounded-3xl border border-stroke bg-surface">
+      {project.image && (
+        <Image
+          src={project.image}
+          alt={`${project.title} preview`}
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover object-top"
+        />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent" />
+    </div>
+  );
+}
+
+// Phones, reduced motion and the first paint: a plain stack, no pinning.
+function Stacked() {
+  return (
+    <div className="mx-auto max-w-content space-y-16 px-6 py-16 md:px-10 lg:px-16">
+      {CHAPTERS.map((c, i) => (
+        <article key={c.id} className="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
+          <div className="aspect-[4/3]">
+            <Shot project={c.project} />
+          </div>
+          <div>
+            <p className="eyebrow">Chapter {String(i + 1).padStart(2, "0")}</p>
+            <h3 className="mt-3 font-display text-4xl italic">{c.project.title}</h3>
+            <p className="mt-4 text-lg text-text-primary">{c.what}</p>
+            <p className="mt-3 text-sm text-muted">{c.how}</p>
+            <Proof chapter={c} />
+            <Chips stack={c.project.stack} />
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Pinned() {
+  const rootRef = useRef(null);
+  const railRef = useRef(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const n = CHAPTERS.length;
+    const st = ScrollTrigger.create({
+      trigger: rootRef.current,
+      start: "top top",
+      end: () => `+=${window.innerHeight * n * 0.8}`,
+      pin: true,
+      scrub: true,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        setActive(Math.min(n - 1, Math.floor(self.progress * n)));
+        if (railRef.current) railRef.current.style.transform = `scaleY(${self.progress})`;
+      },
+    });
+    return () => st.kill();
+  }, []);
+
+  return (
+    <div ref={rootRef} className="relative h-screen overflow-hidden">
+      <div className="mx-auto grid h-full max-w-content grid-cols-2 items-center gap-12 px-10 lg:px-16">
+        <div className="relative h-[28rem]">
+          {CHAPTERS.map((c, i) => (
+            <div
+              key={c.id}
+              aria-hidden={i !== active}
+              className={`absolute inset-0 transition-all duration-700 ease-brand ${
+                i === active ? "translate-y-0 opacity-100" : i < active ? "-translate-y-8 opacity-0" : "translate-y-8 opacity-0"
+              }`}
+            >
+              <p className="eyebrow">
+                Chapter {String(i + 1).padStart(2, "0")} / {String(CHAPTERS.length).padStart(2, "0")}
+              </p>
+              <h3 className="mt-3 font-display text-5xl italic lg:text-6xl">{c.project.title}</h3>
+              <p className="mt-5 text-xl text-text-primary">{c.what}</p>
+              <p className="mt-3 max-w-md text-sm text-muted">{c.how}</p>
+              <Proof chapter={c} />
+              <Chips stack={c.project.stack} />
+              <a
+                href={c.project.link || c.project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={i === active ? 0 : -1}
+                className="mt-6 inline-flex rounded-full bg-text-primary px-5 py-2.5 text-sm text-bg transition-transform hover:scale-105"
+              >
+                Open {c.project.title} ↗
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div className="relative h-[30rem]">
+          {CHAPTERS.map((c, i) => (
+            <div
+              key={c.id}
+              aria-hidden={i !== active}
+              className="absolute inset-0 transition-all duration-700 ease-brand"
+              style={{
+                opacity: i === active ? 1 : 0,
+                transform: i === active ? "scale(1)" : i < active ? "scale(1.04) translateY(-24px)" : "scale(0.96) translateY(24px)",
+                clipPath: i === active ? "inset(0% round 24px)" : "inset(8% round 24px)",
+              }}
+            >
+              <Shot project={c.project} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute right-6 top-1/2 hidden h-48 w-px -translate-y-1/2 bg-stroke lg:block" aria-hidden="true">
+        <div ref={railRef} className="h-full w-full origin-top bg-text-primary" style={{ transform: "scaleY(0)" }} />
+      </div>
+    </div>
+  );
+}
+
+export default function ProjectStory() {
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+    const sync = () => setPinned(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  return (
+    <section id="story" aria-label="Project stories" className="bg-bg">
+      <div className="mx-auto max-w-content px-6 pt-16 md:px-10 lg:px-16">
+        <div className="mb-2 flex items-center gap-3">
+          <span className="h-px w-8 bg-stroke" aria-hidden="true" />
+          <span className="eyebrow">How things get built</span>
+        </div>
+        <h2 className="font-body text-3xl font-medium tracking-tight text-text-primary sm:text-4xl">
+          Four builds, <span className="font-display italic">start to finish</span>
+        </h2>
+        {pinned && <p className="mt-3 text-sm text-muted">Keep scrolling, the story moves on its own.</p>}
+      </div>
+      {pinned ? <Pinned /> : <Stacked />}
+    </section>
+  );
+}
