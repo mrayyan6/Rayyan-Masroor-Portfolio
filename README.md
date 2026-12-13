@@ -2,7 +2,7 @@
 
 Personal portfolio of Muhammad Rayyan Masroor: full-stack developer, machine learning and AI automation.
 
-**Live:** https://rayyan-masroor-portfolio.vercel.app
+**Live:** https://rayyanmasroor.com
 
 ## What's on the site
 
@@ -43,5 +43,5 @@ scripts/      resume sync script
 ## Contact
 
 - Email: rayyanmasroor8@gmail.com
-- Portfolio: https://rayyan-masroor-portfolio.vercel.app
+- Portfolio: https://rayyanmasroor.com
 - GitHub: https://github.com/mrayyan6
