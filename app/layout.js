@@ -17,10 +17,38 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+const SITE = "https://www.rayyanmasroor.com";
+const TITLE = "Muhammad Rayyan Masroor | Full-Stack Developer & AI Automation Engineer";
+const DESCRIPTION =
+  "Full-Stack Developer and AI Automation Engineer building production web apps and agentic workflows. Final-year CS student based in Islamabad, Pakistan.";
+
 export const metadata = {
-  title: "Muhammad Rayyan Masroor | Full-Stack Developer & AI Automation Engineer",
-  description:
-    "Full-Stack Developer and AI Automation Engineer building production web apps and agentic workflows. Final-year CS student based in Islamabad, Pakistan.",
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  // The card people see when the link is shared (WhatsApp, LinkedIn, Slack, X).
+  openGraph: {
+    type: "website",
+    url: SITE,
+    siteName: "Muhammad Rayyan Masroor",
+    title: "Muhammad Rayyan Masroor | Full-Stack Developer & AI Automation Engineer",
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Muhammad Rayyan Masroor, full-stack developer and AI automation engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og.jpg"],
+  },
 };
 
 export default function RootLayout({ children }) {
