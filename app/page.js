@@ -5,6 +5,7 @@ import Toolbox from "@/components/Toolbox";
 import Stats from "@/components/Stats";
 import GithubContributions from "@/components/GithubContributions";
 import Contact from "@/components/Contact";
+import AskRayyan from "@/components/AskRayyan";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <GithubContributions />
       </main>
       <Contact />
+      <AskRayyan />
     </>
   );
 }

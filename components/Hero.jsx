@@ -44,7 +44,7 @@ export default function Hero() {
   return (
     <section id="top" ref={rootRef} className="relative isolate overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <NetworkCanvas />
+        <NetworkCanvas interactive />
         <div className="absolute inset-0 bg-black/20" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-bg to-transparent" />
       </div>
