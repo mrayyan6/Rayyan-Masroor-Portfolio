@@ -17,6 +17,7 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+// New file name every time the image changes: WhatsApp caches the image by its address.
 const SITE = "https://www.rayyanmasroor.com";
 const TITLE = "Muhammad Rayyan Masroor | Full-Stack Developer & AI Automation Engineer";
 const SHARE_TITLE = "Muhammad Rayyan Masroor";
@@ -38,7 +39,7 @@ export const metadata = {
     description: SHARE_DESCRIPTION,
     images: [
       {
-        url: "/og.jpg",
+        url: "/og-share-2.jpg",
         width: 1200,
         height: 630,
         alt: "Muhammad Rayyan Masroor, full-stack developer and AI automation engineer",
@@ -49,7 +50,7 @@ export const metadata = {
     card: "summary_large_image",
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,
-    images: ["/og.jpg"],
+    images: ["/og-share-2.jpg"],
   },
 };
 
