@@ -2,10 +2,11 @@
 
 export const projects = [
   {
+    // Details: Supabase Auth, PostgreSQL with row-level security, Supabase Storage for product images, CI/CD from GitHub (the old text said 'deployed on google', check before adding it back).
     id: 1,
     title: "KHUD",
     description:
-      "Production-ready full-stack clothing e-commerce platform. Features secure Supabase Auth, PostgreSQL with Row-Level Security, an admin dashboard for product/inventory/category management, Supabase Storage for product images, and a responsive shopping experience with filtering and cart functionality. Deployed on google with automated GitHub-based CI/CD. Currently Undergoing a name change.",
+      "A clothing store I built from scratch. Customers can browse, filter and add things to a cart, and there is an admin side for managing products, stock and categories. Login and the database run on Supabase, and the site updates by itself whenever I push to GitHub. The brand is getting a new name.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
     type: "Web App",
     status: "Completed",
@@ -14,10 +15,11 @@ export const projects = [
     image: "/projects/charmeem.png",
   },
   {
+    // Details: Node.js import pipeline into Supabase Storage, RLS policies, admin and customer roles, dynamic category routes.
     id: 2,
     title: "Anchor Associates & Builders",
     description:
-      "Portfolio management system for an Islamabad-based contractor firm. Built an automated Node.js import pipeline that processed 36 project folders and 386 images into Supabase Storage. Implemented RLS policies, admin/customer RBAC, and a public-facing project gallery with dynamic category routing.",
+      "A website for a building contractor in Islamabad, so the firm can manage its own project gallery. I wrote a script that moved their 36 project folders and 386 photos into the site in one go. Visitors browse the work by category, and the admin logs in to manage it.",
     stack: ["Next.js", "React", "Supabase", "PostgreSQL", "Tailwind CSS", "Node.js"],
     type: "Web App",
     status: "Completed",
@@ -26,11 +28,12 @@ export const projects = [
     image: "/projects/anchor.jpg",
   },
   {
+    // Details (checked against the project's GUIDE.md, 2026-12-13): maps scraper is Node.js + Playwright, website reading is Python + ScrapeGraph-ai with local Ollama, n8n runs it and writes straight into Supabase. Google Sheets was removed on 2026-08-10. Nothing in the project uses OpenRouter or Claude Haiku, so the old text was wrong. CRM is Next.js, emails go out over SMTP (Brevo).
     id: 3,
     title: "AI Lead Research Pipeline",
     description:
-      "Local n8n automation workflow that scrapes company websites, processes raw HTML, and sends it to Claude Haiku via OpenRouter to extract structured intelligence fields (company size, tech stack, pain points, decision-makers). Results are written back to Google Sheets and feed into a downstream personalized AI cold-email workflow.",
-    stack: ["n8n", "OpenRouter", "API", "Google Sheets", "JavaScript", "Web Scrappers", "Serp API", "Google Maps Scrapper"],
+      "A system I built to find local businesses and help me write to them. It searches Google Maps, reads each business's website for contact details, and drafts a short personal email that I review before anything is sent. The leads go into a database, and I send and track the emails from a small CRM I built myself. The AI part runs on my own computer.",
+    stack: ["n8n", "Next.js", "Supabase", "Playwright", "Python", "Ollama"],
     type: "AI Automation",
     status: "Completed",
     link: "https://leads-website-alpha.vercel.app/",
@@ -38,10 +41,11 @@ export const projects = [
     image: "/projects/lead-gen.jpeg",
   },
   {
+    // Details: Next.js SSR, Supabase catalog, role-based auth, custom Swiper.js carousel, audit covered client-side gating, missing middleware, session handling.
     id: 4,
     title: "Lumberwiz",
     description:
-    "Full-stack timber e-commerce store built with Next.js and Supabase. Features SSR for SEO, role-based auth (admin/customer), a Supabase-driven product catalog, interactive star-rating review system, custom Swiper.js carousel, and a full security audit addressing client-side gating, missing middleware, and session handling.",
+    "An online store for timber. The pages are built on the server so search engines can read them, the products come from a Supabase database, and admins and customers have separate logins. I added star ratings and reviews and my own image carousel. Afterwards I did a security check and fixed what I found: pages that were only hidden in the browser, a missing middleware layer, and how logins were remembered.",
     stack: ["Next.js", "React", "Supabase", "PostgreSQL", "Tailwind CSS", "Swiper.js"],
     type: "Web App",
     status: "Completed",
@@ -50,10 +54,11 @@ export const projects = [
     image: "/projects/lumberwiz.png",
   },
   {
+    // Details: XGBoost and scikit-learn models, pandas for the data, front end on Vercel.
     id: 5,
     title: "Match Outcome Predictor",
     description:
-      " Hobby Project that predicts football match outcomes for Premier League and La Liga fixtures from recent form, Elo ratings, home advantage and head-to-head record.",
+      "A hobby project that guesses the results of Premier League and La Liga matches. It looks at recent form, Elo ratings, home advantage and how the two teams did against each other before.",
     stack: ["Python", "XGBoost", "scikit-learn", "pandas", "JavaScript", "Vercel"],
     type: "Machine Learning",
     status: "Completed",
@@ -62,10 +67,11 @@ export const projects = [
     image: "/projects/match-outcome-predictor.png",
   },
   {
+    // Details: scikit-learn similarity on per-player stats, pandas and NumPy, front end on Vercel.
     id: 6,
     title: "Player Similarity Scout",
     description:
-      "Finds each Premier League and La Liga player's closest statistical twins.",
+      "Pick a Premier League or La Liga player and it shows you the players whose stats look most like theirs.",
     stack: ["Python", "scikit-learn", "pandas", "NumPy", "JavaScript", "Vercel"],
     type: "Machine Learning",
     status: "Completed",
@@ -74,10 +80,11 @@ export const projects = [
     image: "/projects/player-similarity-scout.png",
   },
   {
+    // Details: scikit-learn model on season stats, pandas, RapidFuzz is in the stack (the old text never said what it does, so it is not described), front end on Vercel.
     id: 7,
     title: "Transfer Value Predictor",
     description:
-      "Estimates Premier League and La Liga players' market value from their season stats and flags who the market over or undervalues.",
+      "Estimates what Premier League and La Liga players should be worth based on their season stats, then points out who the market seems to over or undervalue.",
     stack: ["Python", "scikit-learn", "pandas", "RapidFuzz", "JavaScript", "Vercel"],
     type: "Machine Learning",
     status: "Completed",
@@ -86,10 +93,11 @@ export const projects = [
     image: "/projects/transfer-value-predictor.png",
   },
   {
+    // Details: installable PWA, Transformers.js and ONNX Runtime run the models on the device, hosted on Cloudflare Pages. Status is Field Testing.
     id: 8,
     title: "Offline Voice Translator",
     description:
-      "English to Russian (and back) voice translator that runs entirely on the phone, built as an installable PWA for iOS and Android.",
+      "A voice translator between English and Russian that works completely on your phone, with no internet needed. You install it like an app on iOS or Android. It is still in testing.",
     stack: ["TypeScript", "React", "Vite", "Transformers.js", "ONNX Runtime", "PWA", "Cloudflare Pages"],
     type: "On-Device AI",
     status: "Field Testing",

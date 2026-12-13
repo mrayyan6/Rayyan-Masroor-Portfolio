@@ -6,33 +6,33 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "@/data/projects";
 
-// Every line below restates what data/projects.js already says, nothing more.
+// Every line below restates what data/projects.js already says, nothing more. Written in plain first person on purpose.
 const CHAPTERS = [
   {
     id: 7,
-    what: "A model that estimates what a footballer is worth from his season stats.",
-    how: "It estimates market value from Premier League and La Liga season stats, then flags who the market over or undervalues. Python, scikit-learn and pandas do the modelling, and it is deployed on Vercel.",
+    what: "A model that guesses what a footballer is worth from his season stats.",
+    how: "It looks at Premier League and La Liga season stats and points out who the market seems to over or undervalue. Python, scikit-learn and pandas do the work, and it is live on Vercel.",
     proof: ["2", "leagues covered"],
     proof2: ["ML", "scikit-learn on season stats"],
   },
   {
     id: 3,
-    what: "An automation that researches a lead before anyone writes to them.",
-    how: "An n8n workflow scrapes company websites, sends the raw HTML to Claude Haiku through OpenRouter, and writes company size, tech stack, pain points and decision-makers back to Google Sheets.",
-    proof: ["4", "fields extracted per company"],
-    proof2: ["AI", "Claude Haiku via OpenRouter"],
+    what: "A system that finds local businesses and helps me write to them.",
+    how: "It searches Google Maps, reads each business's website for contact details and drafts an email for me to review. Everything goes into a database, and I send the emails from a CRM I built.",
+    proof: ["1000+", "leads in the CRM"],
+    proof2: ["Local", "the AI runs on my own PC"],
   },
   {
     id: 2,
-    what: "A portfolio management system for an Islamabad contractor firm.",
-    how: "A Node.js import pipeline moved the firm's work into Supabase Storage. Row-level security and admin/customer roles guard it, and a public gallery routes by category.",
+    what: "A website for a building contractor in Islamabad.",
+    how: "I wrote a script that moved all their project folders and photos into the site, so the firm can manage its own gallery. Visitors browse by category and the admin logs in to edit.",
     proof: ["36", "project folders imported"],
-    proof2: ["386", "images processed"],
+    proof2: ["386", "photos moved in"],
   },
   {
     id: 8,
-    what: "An English to Russian voice translator that never leaves the phone.",
-    how: "Transformers.js and ONNX Runtime run the models on the device, packaged as an installable PWA for iOS and Android.",
+    what: "A voice translator for English and Russian that works without internet.",
+    how: "Everything runs on the phone itself, so nothing you say is sent anywhere. You install it like an app on iOS or Android.",
     proof: ["0", "servers needed to translate"],
     proof2: ["2", "platforms: iOS and Android"],
   },
