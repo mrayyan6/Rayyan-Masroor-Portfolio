@@ -64,18 +64,28 @@ function Proof({ chapter }) {
 }
 
 function Shot({ project }) {
+  // Show the whole screenshot (never crop it). A blurred copy fills any leftover space.
   return (
     <div className="relative h-full w-full overflow-hidden rounded-3xl border border-stroke bg-surface">
       {project.image && (
-        <Image
-          src={project.image}
-          alt={`${project.title} preview`}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover object-top"
-        />
+        <>
+          <Image
+            src={project.image}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="200px"
+            className="scale-125 object-cover opacity-40 blur-2xl"
+          />
+          <Image
+            src={project.image}
+            alt={`${project.title} preview`}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-contain"
+          />
+        </>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent" />
     </div>
   );
 }
@@ -86,7 +96,7 @@ function Stacked() {
     <div className="mx-auto max-w-content space-y-16 px-6 py-16 md:px-10 lg:px-16">
       {CHAPTERS.map((c, i) => (
         <article key={c.id} className="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
-          <div className="aspect-[4/3]">
+          <div className="aspect-[16/10]">
             <Shot project={c.project} />
           </div>
           <div>
@@ -159,7 +169,7 @@ function Pinned() {
           ))}
         </div>
 
-        <div className="relative h-[30rem]">
+        <div className="relative aspect-[16/10] w-full">
           {CHAPTERS.map((c, i) => (
             <div
               key={c.id}

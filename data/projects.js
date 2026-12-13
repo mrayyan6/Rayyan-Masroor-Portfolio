@@ -39,6 +39,7 @@ export const projects = [
     link: "https://leads-website-alpha.vercel.app/",
     github: "https://github.com/automationsquadteam-ux/leads-website",
     image: "/projects/lead-gen.jpeg",
+    fit: "contain", // dashboard screenshot: show it whole instead of cropping
   },
   {
     // Details: Next.js SSR, Supabase catalog, role-based auth, custom Swiper.js carousel, audit covered client-side gating, missing middleware, session handling.
