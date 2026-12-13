@@ -9,11 +9,11 @@ import { projects } from "@/data/projects";
 // Every line below restates what data/projects.js already says, nothing more.
 const CHAPTERS = [
   {
-    id: 2,
-    what: "A portfolio management system for an Islamabad contractor firm.",
-    how: "A Node.js import pipeline moved the firm's work into Supabase Storage. Row-level security and admin/customer roles guard it, and a public gallery routes by category.",
-    proof: ["36", "project folders imported"],
-    proof2: ["386", "images processed"],
+    id: 7,
+    what: "A model that estimates what a footballer is worth from his season stats.",
+    how: "It estimates market value from Premier League and La Liga season stats, then flags who the market over or undervalues. Python, scikit-learn and pandas do the modelling, and it is deployed on Vercel.",
+    proof: ["2", "leagues covered"],
+    proof2: ["ML", "scikit-learn on season stats"],
   },
   {
     id: 3,
@@ -23,11 +23,11 @@ const CHAPTERS = [
     proof2: ["AI", "Claude Haiku via OpenRouter"],
   },
   {
-    id: 4,
-    what: "A full-stack timber store built on Next.js and Supabase.",
-    how: "Server-side rendering for SEO, a Supabase product catalog, admin/customer roles, a star-rating review system and a custom Swiper.js carousel.",
-    proof: ["3", "security gaps found in the audit and fixed"],
-    proof2: ["SSR", "for search visibility"],
+    id: 2,
+    what: "A portfolio management system for an Islamabad contractor firm.",
+    how: "A Node.js import pipeline moved the firm's work into Supabase Storage. Row-level security and admin/customer roles guard it, and a public gallery routes by category.",
+    proof: ["36", "project folders imported"],
+    proof2: ["386", "images processed"],
   },
   {
     id: 8,
