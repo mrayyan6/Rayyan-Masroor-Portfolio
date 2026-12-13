@@ -2,7 +2,7 @@
 # Run by a Windows scheduled task ("PortfolioResumeSync"). Safe to run by hand too.
 $ErrorActionPreference = "Stop"
 
-$Source = "C:\Users\rayya\OneDrive - FAST National University\RAYYAN MASROOR\stuff\Muhammad_Rayyan Resume.pdf"
+$Source = "C:\Users\rayya\OneDrive - FAST National University\RAYYAN MASROOR\Data\Muhammad_Rayyan Resume.pdf"
 $Repo   = "D:\Resume-CV Projects\portfolio"
 $Rel    = "public/Muhammad_Rayyan_Resume.pdf"
 $Target = Join-Path $Repo "public\Muhammad_Rayyan_Resume.pdf"
