@@ -2,8 +2,9 @@ import GithubContributionsPanel from "@/components/GithubContributionsPanel";
 import snapshot from "@/data/contributions.json";
 
 const USERNAME = "mrayyan6";
-const REVALIDATE = 3600; // seconds
-const GITHUB_URL = `https://github.com/users/${USERNAME}/contributions`;
+const REVALIDATE = 900; // seconds (15 minutes, so the count rarely trails GitHub)
+// The ?v= ending only changes the cache key: bump it to force a fresh read of GitHub right after a deploy.
+const GITHUB_URL = `https://github.com/users/${USERNAME}/contributions?v=2`;
 const API_URL = `https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`;
 
 // Primary source: GitHub's own public contributions graph, so the numbers match the profile exactly.
