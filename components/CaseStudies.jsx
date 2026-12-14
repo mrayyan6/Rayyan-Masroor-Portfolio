@@ -22,7 +22,7 @@ export default function CaseStudies() {
           subtext="What each project was for, how it is built, and what came out of it."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 items-start gap-4 md:grid-cols-2">
           {projects.map((p) => {
             const cs = caseStudies[p.id];
             if (!cs) return null;
