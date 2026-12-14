@@ -58,7 +58,7 @@ export default function AskRayyan() {
     } catch {
       setMessages((m) => [
         ...m,
-        { role: "assistant", content: "I could not reach the server. Email rayyanmasroor8@gmail.com instead." },
+        { role: "assistant", content: "I could not reach the server. Email contact@rayyanmasroor.com instead." },
       ]);
     } finally {
       setBusy(false);

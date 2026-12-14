@@ -42,6 +42,6 @@ scripts/      resume sync script
 
 ## Contact
 
-- Email: rayyanmasroor8@gmail.com
+- Email: contact@rayyanmasroor.com
 - Portfolio: https://rayyanmasroor.com
 - GitHub: https://github.com/mrayyan6

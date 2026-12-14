@@ -7,7 +7,7 @@ export const PROFILE_FACTS = [
   "Role: Full-Stack Developer and AI Automation Engineer. Final-year BS Computer Science student at FAST NUCES (Islamabad), graduating in 2027.",
   "Main tools: TypeScript, React, Next.js, Node.js, Supabase and PostgreSQL, Tailwind CSS, Python, n8n automation workflows, and LLM APIs.",
   "Open source: contributed to Taskdesk (github.com/taskdeskdev/taskdesk). PR #2026 (a fix for a flaky Slack slash command test) was approved and merged. A second change, a plain 'Claude Code is too old' message, was merged as PR #2309 with Rayyan credited as co-author.",
-  "Email: rayyanmasroor8@gmail.com. LinkedIn: linkedin.com/in/muhammad-rayyan6. GitHub: github.com/mrayyan6.",
+  "Email: contact@rayyanmasroor.com. LinkedIn: linkedin.com/in/muhammad-rayyan6. GitHub: github.com/mrayyan6.",
 ].join("\n");
 
 export function projectFacts() {

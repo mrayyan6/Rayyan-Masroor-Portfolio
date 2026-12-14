@@ -9,7 +9,7 @@ const socials = [
   { label: "GitHub", href: "https://github.com/mrayyan6" },
 ];
 
-const EMAIL = "rayyanmasroor8@gmail.com";
+const EMAIL = "contact@rayyanmasroor.com";
 const MARQUEE_TEXT = "OPEN TO OPPORTUNITIES • ";
 
 export default function Contact() {
