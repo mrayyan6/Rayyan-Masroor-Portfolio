@@ -39,18 +39,18 @@ export const metadata = {
     description: SHARE_DESCRIPTION,
     images: [
       {
-        url: "/og-share-2.jpg",
+        url: "/og-square-1.jpg",
         width: 1200,
-        height: 630,
+        height: 1200,
         alt: "Muhammad Rayyan Masroor, full-stack developer and AI automation engineer",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,
-    images: ["/og-share-2.jpg"],
+    images: ["/og-square-1.jpg"],
   },
 };
 
