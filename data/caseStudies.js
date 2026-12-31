@@ -3,6 +3,19 @@
 // the Details comments). Do not add numbers or claims that are not there.
 
 export const caseStudies = {
+  9: {
+    problem: "Gym apps do not know what you ate, and food apps do not know what you lifted.",
+    architecture:
+      "A React and TypeScript app built with Vite and installed as a PWA. It saves to IndexedDB on the phone and syncs with Supabase PostgreSQL. Server functions on Vercel call the AI, and a Kotlin Android app adds a home screen widget, reminders and Samsung Health.",
+    decisions: [
+      "Everything saves on the phone first and syncs later, so bad signal never stops a workout.",
+      "Normal code works out weights, sets and targets. The AI only suggests, and nothing changes until you approve it.",
+      "Row-level security in PostgreSQL also asks for a second login factor before any data can be read or changed.",
+      "Each copy runs on its owner's own accounts and AI keys, and it also works with the AI switched off.",
+    ],
+    outcome:
+      "Version 1.0.0 is public under AGPL-3.0, with a demo that needs no account. The barcode scanner is still being tested.",
+  },
   1: {
     problem: "A clothing brand needed its own online store, with a way to manage products without touching code.",
     architecture:

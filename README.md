@@ -6,7 +6,7 @@ Personal portfolio of Muhammad Rayyan Masroor: full-stack developer, machine lea
 
 ## What's on the site
 
-- **Hero and projects:** client work (e-commerce, contractor portfolio), AI automation and three live football ML apps, each with stack, status and links.
+- **Hero and projects:** Gymnivore (open source gym and calorie app), client work (e-commerce, contractor portfolio), AI automation and three live football ML apps, each with stack, status and links.
 - **Toolbox:** the tools I use, grouped by Web and Backend, Data and ML, AI and Automation.
 - **Live GitHub contributions:** a contribution graph rendered on the server from GitHub's public graph, with a third party API and a committed snapshot as fallbacks, so it still shows when an API is down.
 - **Resume:** downloadable PDF, kept in sync automatically from my local copy.

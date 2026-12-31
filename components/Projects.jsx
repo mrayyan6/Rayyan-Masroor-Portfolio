@@ -42,8 +42,13 @@ export default function Projects() {
               key={project.id}
               project={project}
               index={i}
-              spanClass={SPANS[i % SPANS.length]}
-              aspectClass="aspect-[4/3] md:aspect-auto md:min-h-[320px]"
+              // The first project fills the whole row, the rest keep the 7/5/5/7 pattern.
+              spanClass={project.featured ? "md:col-span-12" : SPANS[(i - 1) % SPANS.length]}
+              aspectClass={
+                project.featured
+                  ? "aspect-[4/3] md:aspect-[1200/630]"
+                  : "aspect-[4/3] md:aspect-auto md:min-h-[320px]"
+              }
             />
           ))}
         </div>

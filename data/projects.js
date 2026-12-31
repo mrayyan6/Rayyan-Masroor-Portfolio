@@ -2,6 +2,21 @@
 
 export const projects = [
   {
+    // Main project, shown first and full width (featured). Details (checked against the public repo, 2026-12-31): React and TypeScript on Vite, installable PWA, IndexedDB through Dexie with sync to Supabase, row-level security that also needs a second login factor, Vercel server functions for the AI (Groq and Gemini, own keys), Kotlin Android app with a widget, reminders and Samsung Health. AGPL-3.0, v1.0.0 on 2026-12-27. The live link is a demo with sample data. Barcode scanner still being tested.
+    id: 9,
+    title: "Gymnivore",
+    description:
+      "An open source gym log and calorie tracker in one app. It works out the next weight for every set, estimates calories from a photo of your food, and keeps working without signal in the gym. An AI coach can suggest changes to your plan, but nothing changes until you approve it. You can try the demo without an account.",
+    stack: ["React", "TypeScript", "Supabase", "PostgreSQL", "Kotlin", "PWA", "Vite", "Tailwind CSS"],
+    type: "Open Source",
+    status: "Early release",
+    link: "https://gymnivore.vercel.app",
+    github: "https://github.com/mrayyan6/gymnivore",
+    image: "/projects/gymnivore.png",
+    fit: "contain", // wide image with text and two phones: show it whole
+    featured: true,
+  },
+  {
     // Details: Supabase Auth, PostgreSQL with row-level security, Supabase Storage for product images, CI/CD from GitHub (the old text said 'deployed on google', check before adding it back).
     id: 1,
     title: "KHUD",
