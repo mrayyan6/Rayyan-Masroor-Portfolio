@@ -27,7 +27,7 @@ export default function CaseStudies() {
             const cs = caseStudies[p.id];
             if (!cs) return null;
             return (
-              <details key={p.id} className="group rounded-3xl border border-stroke bg-surface p-6">
+              <details key={p.id} id={`case-${p.id}`} open={Boolean(p.video)} className="group scroll-mt-24 rounded-3xl border border-stroke bg-surface p-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
                   <h3 className="font-body text-xl font-medium text-text-primary">{p.title}</h3>
                   <span className="shrink-0 text-xs uppercase tracking-eyebrow text-muted">
@@ -39,6 +39,19 @@ export default function CaseStudies() {
                 </summary>
 
                 <div className="mt-5 space-y-4 text-sm text-muted">
+                  {p.video && (
+                    <video
+                      src={p.video}
+                      poster={p.image}
+                      controls
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                      aria-label={`${p.title} in use`}
+                      className="w-full rounded-2xl border border-stroke"
+                    />
+                  )}
                   {PARTS.map(([label, key]) => (
                     <div key={key}>
                       <h4 className="mb-1 text-xs uppercase tracking-eyebrow text-text-primary">{label}</h4>

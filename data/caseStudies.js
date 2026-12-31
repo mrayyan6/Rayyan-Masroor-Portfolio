@@ -16,6 +16,18 @@ export const caseStudies = {
     outcome:
       "Version 1.0.0 is public under AGPL-3.0, with a demo that needs no account. The barcode scanner is still being tested.",
   },
+  10: {
+    problem: "I wanted a taskbar that shows what my laptop is doing and looks the way I like.",
+    architecture:
+      "A C# and WPF app on .NET 10. It hides the Windows taskbar while it runs and draws its own sections, with a small panel at the top of the screen for time, volume and a timer.",
+    decisions: [
+      "A second small process brings the Windows taskbar back if the bar ever crashes.",
+      "It starts at sign-in through a scheduled task, which is quicker than the usual startup list.",
+      "A blurred copy of the wallpaper is used as the glass.",
+    ],
+    outcome:
+      "I use it every day. When idle it took 0.18% CPU and 213 MB of memory on my laptop.",
+  },
   1: {
     problem: "A clothing brand needed its own online store, with a way to manage products without touching code.",
     architecture:

@@ -43,9 +43,14 @@ export default function Projects() {
               project={project}
               index={i}
               // The first project fills the whole row, the rest keep the 7/5/5/7 pattern.
-              spanClass={project.featured ? "md:col-span-12" : SPANS[(i - 1) % SPANS.length]}
+              // A card left alone on the last row also takes the whole row.
+              spanClass={
+                project.featured || (i === projects.length - 1 && i % 2 === 1)
+                  ? "md:col-span-12"
+                  : SPANS[(i - 1) % SPANS.length]
+              }
               aspectClass={
-                project.featured
+                project.featured || project.video
                   ? "aspect-[4/3] md:aspect-[1200/630]"
                   : "aspect-[4/3] md:aspect-auto md:min-h-[320px]"
               }

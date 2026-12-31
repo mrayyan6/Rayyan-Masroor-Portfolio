@@ -6,12 +6,13 @@ import ProjectArt from "./ProjectArt";
 export default function ProjectCard({ project, index, spanClass, aspectClass }) {
   const { title, description, type, link, github, image, fit } = project;
   const href = link || github;
+  // No live site or repo: the card leads to the write-up further down.
+  const external = href ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   return (
     <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={href || `#case-${project.id}`}
+      {...external}
       className={`group relative block overflow-hidden rounded-3xl border border-stroke bg-surface ${spanClass} ${aspectClass}`}
     >
       <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">

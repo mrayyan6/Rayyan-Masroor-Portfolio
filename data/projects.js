@@ -121,4 +121,17 @@ export const projects = [
     github: "https://github.com/mrayyan6/ru-translator",
     image: "/projects/translator.png",
   },
+  {
+    // Details: C#, WPF, .NET 10. A second small process restores the Windows taskbar if the bar ends. Idle 0.18% CPU, 213 MB (measured 2026-12-30). No public repo yet.
+    id: 10,
+    title: "Glass Bar",
+    description:
+      "My own taskbar for Windows 11, which takes the place of the normal one while it runs. It is made of floating glass sections for apps, battery, wifi and sound, and live rings for CPU, memory and disk. Click a ring to see what is using the most.",
+    stack: ["C#", "WPF", ".NET 10"],
+    type: "Desktop App",
+    status: "In daily use",
+    image: "/projects/glass-bar.png",
+    video: "/projects/glass-bar.mp4",
+    fit: "contain",
+  },
 ];

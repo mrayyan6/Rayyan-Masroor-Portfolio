@@ -14,7 +14,7 @@ export function projectFacts() {
   return projects
     .map(
       (p) =>
-        `- ${p.title} (${p.type}, ${p.status}): ${p.description.trim()} Stack: ${p.stack.join(", ")}. Live: ${p.link}. Code: ${p.github}`
+        `- ${p.title} (${p.type}, ${p.status}): ${p.description.trim()} Stack: ${p.stack.join(", ")}. Live: ${p.link || "none, it is not a website"}. Code: ${p.github || "not public"}`
     )
     .join("\n");
 }
