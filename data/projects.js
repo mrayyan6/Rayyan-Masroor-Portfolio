@@ -122,7 +122,7 @@ export const projects = [
     image: "/projects/translator.png",
   },
   {
-    // Details: C#, WPF, .NET 10. A second small process restores the Windows taskbar if the bar ends. Idle 0.18% CPU, 213 MB (measured 2026-12-30). No public repo yet.
+    // Details: C#, WPF, .NET 10. A second small process restores the Windows taskbar if the bar ends. Idle 0.18% CPU, 213 MB (measured 2026-12-30). Public repo since 2027-01-02: source only, without the personal parts.
     id: 10,
     title: "Glass Bar",
     description:
@@ -130,6 +130,7 @@ export const projects = [
     stack: ["C#", "WPF", ".NET 10"],
     type: "Desktop App",
     status: "In daily use",
+    github: "https://github.com/mrayyan6/GlassBar",
     image: "/projects/glass-bar.png",
     video: "/projects/glass-bar.mp4",
     fit: "contain",
