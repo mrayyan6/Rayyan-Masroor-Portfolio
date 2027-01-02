@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -110,6 +111,7 @@ export default function RootLayout({ children }) {
         />
         <Providers>{children}</Providers>
         <Analytics />
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );
